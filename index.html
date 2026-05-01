@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelrahman Radwan | Software Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg: #050a18;
+            --card-bg: #112240;
+            --glass: rgba(255, 255, 255, 0.03);
+            --text: #e0e0e0;
+            --text-dim: #8892b0;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background Glow */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1e3a8a 0%, transparent 50%);
+            opacity: 0.15; z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 10%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 10, 24, 0.8); backdrop-filter: blur(12px); 
+            z-index: 1000; transition: 0.4s;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 700; color: var(--primary); font-family: 'Fira Code', monospace; }
+
+        .nav-links a {
+            text-decoration: none; color: var(--white); margin-left: 35px;
+            font-size: 0.9rem; transition: 0.3s; font-weight: 400;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        section { padding: 100px 10%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+
+        .hero { display: flex; align-items: center; justify-content: space-between; gap: 50px; flex-wrap: wrap; }
+
+        .hero-content { flex: 1.5; }
+
+        .hero-content span { color: var(--primary); font-family: 'Fira Code', monospace; font-size: 1rem; }
+
+        .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 15px 0; color: var(--white); font-weight: 700; }
+
+        .hero-content p { font-size: 1.1rem; color: var(--text-dim); max-width: 550px; margin-bottom: 40px; }
+
+        /* Morphing Image Box */
+        .hero-image { flex: 1; display: flex; justify-content: center; }
+
+        .img-box {
+            position: relative; width: 320px; height: 320px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            animation: morph 8s ease-in-out infinite;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 0 50px rgba(0, 210, 255, 0.2);
+        }
+
+        .img-box img {
+            width: 96%; height: 96%; border-radius: inherit;
+            object-fit: cover; border: 6px solid var(--bg);
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 60%; }
+            50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+        }
+
+        /* Section Titles */
+        .section-title { font-size: 2.2rem; margin-bottom: 60px; color: var(--white); display: flex; align-items: center; }
+        .section-title::after { content: ""; width: 200px; height: 1px; background: var(--primary); margin-left: 20px; opacity: 0.3; }
+
+        /* Grid Layout for Skills & Projects */
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.05);
+            padding: 35px; border-radius: 15px; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px); border-color: var(--primary);
+            background: rgba(17, 34, 64, 0.8);
+        }
+
+        .card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+
+        .card h3 { font-size: 1.4rem; color: var(--white); margin-bottom: 15px; }
+
+        .card p { color: var(--text-dim); font-size: 0.95rem; }
+
+        .project-link {
+            margin-top: 20px; display: inline-block; color: var(--primary);
+            text-decoration: none; font-size: 0.9rem; font-weight: 600;
+        }
+
+        /* Contact Button */
+        .btn {
+            padding: 16px 35px; border-radius: 4px; text-decoration: none;
+            font-weight: 600; transition: 0.3s; display: inline-block;
+            border: 1px solid var(--primary); color: var(--primary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .btn:hover { background: rgba(0, 210, 255, 0.1); }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 80px 10% 40px; border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-icons a {
+            color: var(--text-dim); font-size: 1.6rem; margin: 0 20px; transition: 0.3s;
+        }
+
+        .social-icons a:hover { color: var(--primary); transform: translateY(-5px); display: inline-block; }
+
+        .footer-text { margin-top: 30px; font-size: 0.85rem; color: var(--text-dim); }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px 5%; }
+            .nav-links { display: none; }
+            section { padding: 80px 5%; }
+            .hero-image { order: -1; }
+            .img-box { width: 250px; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<nav id="navbar">
+    <div class="logo">A.RADWAN</div>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="mailto:abdoezz.radwan@icloud.com">Contact</a>
+    </div>
+</nav>
+
+<section id="about" class="hero">
+    <div class="hero-content">
+        <span>Hello, my name is</span>
+        <h1>Abdelrahman Radwan.</h1>
+        <p>I am a <strong>Frontend Engineer</strong> and a student at <strong>Misr International School for Computers & AI</strong>. I specialize in building secure, responsive, and high-performance web experiences with a focus on clean architectural patterns.</p>
+        <a href="mailto:abdoezz.radwan@icloud.com" class="btn">Get In Touch</a>
+    </div>
+
+    <div class="hero-image">
+        <div class="img-box">
+            <img src="profile.jpg" alt="Abdelrahman Radwan">
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Technical Expertise</h2>
+    <div class="grid-container">
+        <div class="card">
+            <i class="fab fa-react"></i>
+            <h3>Frontend Dev</h3>
+            <p>Expertise in HTML5, CSS3, JavaScript (ES6+), and React.js for building dynamic user interfaces.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-layer-group"></i>
+            <h3>UI/UX Design</h3>
+            <p>Designing intuitive user experiences using Material Design 3 and Responsive Web Design principles.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-terminal"></i>
+            <h3>Software Tools</h3>
+            <p>Proficient with Git/GitHub, VS Code, and Chrome DevTools for debugging and version control.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="grid-container">
+        <div class="card">
+            <i class="fas fa-code-branch"></i>
+            <h3>Professional Portfolio</h3>
+            <p>The current website you are browsing, built with clean HTML, CSS, and interactive JavaScript.</p>
+            <a href="#" class="project-link">View Repository →</a>
+        </div>
+        <div class="card">
+            <i class="fas fa-external-link-alt"></i>
+            <h3>Landing Page System</h3>
+            <p>A modular system for creating high-conversion landing pages for digital services.</p>
+            <a href="#" class="project-link">Live Demo →</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="social-icons">
+        <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:abdoezz.radwan@icloud.com"><i class="fas fa-envelope"></i></a>
+    </div>
+    <p class="footer-text">Built by Abdelrahman Radwan &copy; 2026. All rights reserved.</p>
+</footer>
+
+<script>
+    // JavaScript for Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 100) {
+            nav.style.padding = '15px 10%';
+            nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+        } else {
+            nav.style.padding = '25px 10%';
+            nav.style.boxShadow = 'none';
+        }
+    });
+
+    // Simple interaction log for "Engineer" feel
+    console.log("%c Abdelrahman Radwan | Software Engineer Portfolio ", "color: #00d2ff; font-weight: bold; font-size: 15px;");
+    console.log("Status: Fully Operational 🚀");
+</script>
+
+</body>
+</html>
